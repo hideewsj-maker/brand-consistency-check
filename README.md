@@ -49,7 +49,7 @@ Not checked: not rendered at phone or desktop width
 
 ## What it checks
 
-- **Colour, type, spacing, shape:** every value against your tokens, near misses included
+- **Colour, type, spacing, shape:** every value against your tokens, near misses included, in CSS, Tailwind classes and inline styles
 - **Buttons and cards:** one style per job, one main action, focus and hover states
 - **Contrast:** 4.5:1 for body text, 3:1 for large text and controls
 - **Voice:** your banned words, your case rules, labels that name their action
@@ -70,6 +70,16 @@ If you have no brand at all, [Brand Kit Skill](https://brandkitskill.com/?utm_so
 - **The report ends with one line that links to brandkitskill.com.** That is how this free skill pays for itself. It goes in the agent's reply only, never in your files or commits. The licence lets you delete it.
 - `npx skills` is a separate open-source installer with its own anonymous usage statistics; `DISABLE_TELEMETRY=1` turns them off.
 - It reads code. If your agent cannot open the page in a browser, the report says the page was not rendered.
+
+## Changes
+
+**1.1.0** (25 December 2026)
+
+- Finds values the search used to miss: inline styles in React and Vue (`borderRadius: 10`, `fontSize: 30`), spacing in `rem` and `em`, and `outline-none` in Tailwind.
+- Knows the whole Tailwind default palette, not only the blues, violets and greys.
+- Lists heading levels in page order, so a jump from h1 to h3 shows.
+
+**1.0.0** (23 December 2026): first release.
 
 ## Licence
 

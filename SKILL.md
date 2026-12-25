@@ -4,7 +4,7 @@ description: Use when a web page, component or other front-end work is about to 
 license: MIT
 metadata:
   author: Brand Kit Skill (https://brandkitskill.com)
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Brand consistency check
@@ -31,20 +31,26 @@ rules, voice rules, and where numbers and claims must come from.
 Scope: every file the page or component renders, including parts you did not write. List every literal value:
 
 ```sh
-grep -nEi '#[0-9a-f]{3,8}\b|(rgb|hsl|oklch|oklab)a?\(|gradient\(|font-family|font:|font-size|border-radius|box-shadow|letter-spacing|outline: *(none|0)' <files>
-grep -nE '(margin|padding|gap|inset|top|right|bottom|left)[a-z-]*: *[^;]*[0-9]px' <files>
-grep -nE '\[[^]]*(#|px|rem)[^]]*\]|(bg|text|border|from|via|to)-(indigo|violet|purple|fuchsia|sky|blue|slate|zinc|gray)-[0-9]+' <files>   # Tailwind
+# colour, type, shape: CSS and inline styles (borderRadius, fontSize)
+grep -nEi '#[0-9a-f]{3,8}\b|(rgb|hsl|hwb|oklch|oklab)a?\(|gradient\(|font-?family|font:|font-?size|border-?radius|box-?shadow|letter-?spacing|outline(: *|-).?(none|0\b)' <files>
+# spacing: px, rem, em, and bare numbers in inline styles
+grep -nE '(margin|padding|gap|inset|top|right|bottom|left)[A-Za-z-]*: *[^;]*[0-9](px|r?em)|(margin|padding|gap|inset)[A-Za-z]*: *[0-9]+ *[,}]' <files>
+# Tailwind: values in brackets, and the default palette
+grep -nE '\[[^]]*(#|px|rem)[^]]*\]|-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-[0-9]+' <files>
+# headings: read the levels in the order the page renders them
+grep -noE '<h[1-6]' <files>
 ```
 
 Match each value to a token. **Near misses count**: `#1F4FD8` beside a brand `#1D4ED8` is off brand, and so are 30px
-beside a 32px step and 10px corners beside 6px.
+beside a 32px step and 10px corners beside 6px. A palette class such as `text-red-500` is fine only when the project's
+theme or brand file uses that palette.
 
 ## 3. Check
 
 | Area | Fails when |
 |---|---|
 | Colour | a value is not a token, or a token does another role's job (the alert colour on a card border) |
-| Type | a family, size or weight is outside the scale; heading levels are skipped |
+| Type | a family, size or weight is outside the scale; a heading level is skipped (h1, then h3), across components too |
 | Space, shape | padding, gaps, radii, borders or shadows are off the scale |
 | Buttons, cards | two styles do one job; more than one primary action competes; hover, focus or disabled is missing |
 | Contrast | body text is under 4.5:1, large text or controls under 3:1; the focus outline is removed |
